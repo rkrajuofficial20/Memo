@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b70">
+<title>Drinko Group - 80mm Invoice</title>
+<style>
+*{box-sizing:border-box}
+img[src=""]{visibility:hidden}
+.date-inline b{font-weight:900}
+select{width:100%;padding:8px;border:1px solid #b9c2cc;border-radius:5px;font:inherit}
+.toolrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#btStatus{max-width:850px;margin:8px auto 0;padding:0 12px;text-align:center;font-weight:700;font-size:14px;line-height:1.6}
+body{margin:0;background:#edf0f4;color:#000;font-family:Arial,"Noto Sans Bengali",sans-serif}
+.toolbar{position:sticky;top:0;z-index:5;background:#fff;padding:9px;display:flex;gap:7px;justify-content:center;flex-wrap:wrap;box-shadow:0 2px 7px #0002}
+button{border:0;border-radius:6px;padding:9px 12px;background:#123b70;color:#fff;font-weight:700}
+button.gray{background:#e5e7eb;color:#111}button.red{background:#a82020}
+.panel{max-width:850px;margin:12px auto;background:#fff;padding:13px;border-radius:9px}
+.panel h3{font-size:16px;margin:0 0 10px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:12px;font-weight:bold;display:block;margin-bottom:3px}
+input,textarea{width:100%;padding:7px;border:1px solid #b9c2cc;border-radius:5px;font:inherit;min-width:0}
+textarea{min-height:55px}
+.imgpick{display:flex;gap:6px;align-items:center}.imgpick img{width:38px;height:38px;object-fit:contain;border:1px solid #ddd}
+.receipt{width:80mm;max-width:100%;margin:12px auto;background:#fff;padding:2mm 1.7mm;box-shadow:0 1px 8px #0002;font-family:Arial,"Noto Sans Bengali",sans-serif}
+.top{display:grid;grid-template-columns:16% 68% 16%;align-items:center;text-align:center;gap:1px;min-height:29mm}
+.hero{width:100%;height:29mm;object-fit:contain}
+.centerhead{min-width:0}
+.logo{width:100%;height:9mm;object-fit:contain}
+h1{font-family:Georgia,serif;font-size:23px;line-height:1;margin:0 0 1mm}
+.company{font-family:Georgia,serif;font-weight:900;font-size:11px;line-height:1.22}
+.srname{font-family:Georgia,serif;font-size:16px;font-weight:900;line-height:1.15;margin-top:1mm}
+.srphone{font-family:Georgia,serif;font-size:15px;font-weight:900;line-height:1.15}
+.linefield{font-size:14px;font-weight:900;display:flex;align-items:end;gap:1px;margin-top:1.2mm;white-space:nowrap}
+.linefield .editable{display:inline-block;flex:1;min-width:0;border-bottom:1px dashed #000;min-height:5mm;white-space:normal}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin:5mm 0 0;font-size:12px;font-weight:900;align-items:end}
+.date-inline{display:flex;align-items:baseline;gap:1mm;white-space:nowrap;min-width:0}
+.datecell{display:inline-block;flex:1;min-width:0;min-height:5mm;padding:0 0 .3mm;border-bottom:1px dashed #222;white-space:nowrap;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+.products{font-weight:900;margin-top:0}
+.products th,.products td{border:1px solid #222;padding:.7mm .45mm;line-height:1.08;vertical-align:middle}
+.products th{font-size:12px;text-align:center}
+.products td{font-size:12px;text-align:center;min-height:5mm}
+.products th:nth-child(1){width:7%}
+.products th:nth-child(2){width:43%}
+.products th:nth-child(3){width:18%}
+.products th:nth-child(4){width:14%}
+.products th:nth-child(5){width:18%}
+.products td:nth-child(2){text-align:left;padding-left:1mm;overflow-wrap:anywhere}
+[contenteditable="true"]{outline-offset:-2px}
+[contenteditable="true"]:focus{outline:1px solid #2764bf;background:#fffde9}
+.summary{display:grid;grid-template-columns:29% 71%;margin-top:0}
+.qrbox{border:1px solid #222;display:flex;align-items:center;justify-content:center;min-height:25mm}
+.qrbox img{width:100%;height:25mm;object-fit:contain}
+.sumtable td{border:1px solid #222;padding:1mm .7mm;text-align:center;font-weight:900;line-height:1.1}
+.sumtable td:first-child{width:52%;font-size:14px}
+.sumtable td:last-child{font-size:13px}
+.sumtable tr:first-child td:first-child{font-size:18px}
+.sumtable tr:last-child td{font-size:17px;border-bottom:0}
+.signrow{display:flex;justify-content:space-between;gap:4mm;font-size:11px;font-weight:900;line-height:1.2}
+.signrow div{width:50%;text-align:center}
+.footer{text-align:center;font-size:10px;font-weight:900;line-height:1.3;margin-top:2mm}
+.footer .dsr{font-family:Georgia,serif;font-size:13px;font-style:italic}
+.smallnote{font-size:11px;color:#555;margin-top:8px}
+@page{size:80mm auto;margin:0}
+@media print{
+ body{background:#fff}.toolbar,.panel,.no-print{display:none!important}
+ .receipt{width:80mm;max-width:none;margin:0;padding:1.5mm 1.5mm;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<div class="toolbar no-print">
+<button class="red" onclick="printBluetooth()" data-t="btPrint"></button>
+<button onclick="window.print()" data-t="sysPrint"></button>
+<button onclick="saveMemo()" data-t="save"></button>
+<button class="gray" onclick="loadMemo()" data-t="load"></button>
+<button class="gray" onclick="resetMemo()" data-t="reset"></button>
+<button class="gray" onclick="toggleSettings()" data-t="settings"></button>
+</div>
+<div id="btStatus" class="no-print" role="status"></div>
+
+<section class="panel no-print" id="settingsPanel" hidden>
+<h3 data-t="settings"></h3>
+<div class="formgrid">
+<div><label data-t="language"></label><select id="lang" onchange="setLang(this.value)"><option value="bn">বাংলা</option><option value="en">English</option></select></div>
+<div><label data-t="paper"></label><select id="paper" onchange="setPaper(this.value)"><option value="576">80mm</option><option value="512">70mm</option><option value="384">58mm</option></select></div>
+</div>
+<div class="toolrow">
+<button class="gray" onclick="printBLE()" data-t="ble"></button>
+<button class="gray" onclick="printRawBT()" data-t="rawbt"></button>
+<button class="gray" onclick="shareImage()" data-t="share"></button>
+<button class="gray" onclick="changePrinter()" data-t="change"></button>
+</div>
+<div class="smallnote" data-t="printHelp"></div>
+</section>
+
+<section class="panel no-print">
+<h3 data-t="hHeader"></h3>
+<div class="formgrid">
+<div><label data-t="leftPic"></label><div class="imgpick"><img id="leftThumb"><input type="file" accept="image/*" onchange="chooseImage(event,'left')"></div></div>
+<div><label data-t="rightPic"></label><div class="imgpick"><img id="rightThumb"><input type="file" accept="image/*" onchange="chooseImage(event,'right')"></div></div>
+<div><label data-t="logo"></label><div class="imgpick"><img id="logoThumb"><input type="file" accept="image/*" onchange="chooseImage(event,'logo')"></div></div>
+<div><label data-t="qr"></label><div class="imgpick"><img id="qrThumb"><input type="file" accept="image/*" onchange="chooseImage(event,'qr')"></div></div>
+<div><label data-t="company"></label><input id="company" value="PRAN Beverage Ltd. (PBL)" oninput="render()"></div>
+<div><label data-t="companyAddr"></label><input id="companyAddress" value="105 Pragati Sarani, Middle Badda, Dhaka-1212" oninput="render()"></div>
+<div><label data-t="srName"></label><input id="srName" value="SR Name: Md. Raju" oninput="render()"></div>
+<div><label data-t="srCall"></label><input id="srPhone" value="SR: Call ☎ 01703-793414" oninput="render()"></div>
+</div>
+</section>
+
+<section class="panel no-print">
+<h3 data-t="hShop"></h3>
+<div class="formgrid">
+<div><label data-t="shopName"></label><input id="outlet" value="" data-p="phShop" oninput="render()"></div>
+<div><label data-t="address"></label><input id="address" value="" data-p="phAddr" oninput="render()"></div>
+<div><label data-t="orderDate"></label><input id="orderDate" data-p="phDate" oninput="render()"></div>
+<div><label data-t="delDate"></label><input id="deliveryDate" data-p="phDate" oninput="render()"></div>
+<div><label data-t="discountTk"></label><input id="discount" type="number" min="0" value="0" oninput="render()"></div>
+<div><label data-t="dsr"></label><input id="dsr" value="DSR-Parvez- ☎ Call:01410-510961" oninput="render()"></div>
+</div>
+</section>
+
+<section class="panel no-print">
+<h3 data-t="hProducts"></h3>
+<div id="productEditor"></div>
+<button onclick="addProduct()" data-t="addProduct"></button>
+<div class="smallnote" data-t="editNote"></div>
+</section>
+
+<main class="receipt">
+<div class="top">
+<img class="hero" id="leftImg" alt="">
+<div class="centerhead">
+<img class="logo" id="logoImg" alt="">
+<h1 id="vTitle" data-t="invoice"></h1>
+<div class="company" id="vCompany"></div>
+<div class="company" id="vCompanyAddress"></div>
+<div class="srname" id="vSrName"></div>
+<div class="srphone" id="vSrPhone"></div>
+</div>
+<img class="hero" id="rightImg" alt="">
+</div>
+
+<div class="linefield"><span data-t="mName"></span><span class="editable" id="vOutlet" contenteditable="true" onblur="syncText('outlet','vOutlet')"></span></div>
+<div class="linefield"><span data-t="mAddr"></span><span class="editable" id="vAddress" contenteditable="true" onblur="syncText('address','vAddress')"></span></div>
+
+<div class="dates">
+<div class="date-inline"><b data-t="mOrder"></b><span class="datecell" id="vOrderDate" contenteditable="true" onblur="syncText('orderDate','vOrderDate')"></span></div>
+<div class="date-inline"><b data-t="mDel"></b><span class="datecell" id="vDeliveryDate" contenteditable="true" onblur="syncText('deliveryDate','vDeliveryDate')"></span></div>
+</div>
+
+<table class="products">
+<thead><tr><th data-t="thNo"></th><th data-t="thName"></th><th data-t="thQty"></th><th data-t="thRate"></th><th data-t="thAmt"></th></tr></thead>
+<tbody id="memoRows"></tbody>
+</table>
+<div class="summary">
+<div class="qrbox"><img id="qrImg" alt=""></div>
+<table class="sumtable">
+<tr><td data-t="total"></td><td id="vTotal"></td></tr>
+<tr><td data-t="discount"></td><td id="vDiscount"></td></tr>
+<tr><td data-t="payable"></td><td id="vPayable"></td></tr>
+</table>
+</div>
+<div class="signrow"><div data-t="signSr"></div><div data-t="signBuyer"></div></div>
+<div class="footer">
+<div id="vFooter">আপনার অর্ডারকৃত পণ্য বুঝে পাওয়ার পর, পণ্যের মূল্য পরিশোধ করুন</div>
+<div class="dsr" id="vDsr"></div>
+</div>
+</main>
+
+<script>
+const initialProducts=[
+"ড্রিংকো-২৫০মিলি (লিচু)","পাওয়ার-২০০মিলি","পাওয়ার-২৫০মিলি","লাচ্ছি-৮০মিলি","লাচ্ছি-২০০মিলি",
+"লিচু/অরেঞ্জ-১২৫মিলি","জুস-২০০/২৫০মিলি","ম্যাংগো কোলা-২৫০মিলি","ম্যাংগো কোলা...........",
+"পানি-২৫০/৫০০মিলি","পানি-১লি","পানি-২লি","জুনিয়র বিস্কুট (১০)","মামা ওয়েফার (৫)",
+"চকোবিন (৫)","প্রাণ ললিপপ (৫)","একটিভেট সাবান (১০)","সূর্য-২০০গ্রাম","সূর্য-৫০০গ্রাম","সূর্য-১কেজি"
+];
+const englishProducts=[
+"Drinko-250ml (Litchi)","Power-200ml","Power-250ml","Lacchi-80ml","Lacchi-200ml",
+"Litchi/Orange-125ml","Juice-200/250ml","Mango Cola-250ml","Mango Cola...........",
+"Water-250/500ml","Water-1L","Water-2L","Junior Biscuit (10)","Mama Wafer (5)",
+"Chocobin (5)","PRAN Lollipop (5)","Activated Soap (10)","Surjo-200gm","Surjo-500gm","Surjo-1kg"
+];
+const defaultProducts=()=>initialProducts.map((name,i)=>({name,en:englishProducts[i],qty:"",rate:""}));
+let products=defaultProducts();
+const pName=p=>lang==="en"?(p.en??p.name):p.name;
+/* ব্যবহারকারী নাম বদলালে দুই ভাষাতেই সেই নাম থাকে */
+function setName(i,v){products[i].name=v;products[i].en=v}
+let images={left:"",right:"",logo:"",qr:""};
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value;
+const fmt=n=>Number(n||0).toLocaleString("en-US",{maximumFractionDigits:2});
+const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function amount(p){return p.qty===""||p.rate===""?0:(Number(p.qty)||0)*(Number(p.rate)||0)}
+function renderEditor(){
+ $("productEditor").innerHTML=products.map((p,i)=>`<div style="display:grid;grid-template-columns:1fr 75px 75px auto;gap:5px;margin:5px 0;align-items:center">
+ <input aria-label="${T('thName')}" value="${safe(pName(p))}" oninput="setName(${i},this.value);renderMemo()">
+ <input aria-label="${T('thQty')}" type="number" step="any" placeholder="${T('thQty')}" value="${p.qty}" oninput="products[${i}].qty=this.value;renderMemo()">
+ <input aria-label="${T('thRate')}" type="number" step="any" placeholder="${T('thRate')}" value="${p.rate}" oninput="products[${i}].rate=this.value;renderMemo()">
+ <button class="red" onclick="removeProduct(${i})">${T("del")}</button></div>`).join("");
+}
+function addProduct(){products.push({name:"",qty:"",rate:""});renderEditor();renderMemo()}
+function removeProduct(i){products.splice(i,1);renderEditor();renderMemo()}
+function editCell(i,key,value){
+ if(key==="name" && value.trim()===""){products.splice(i,1);renderEditor();renderMemo();return}
+ if(key==="name"){if(value!==pName(products[i]))setName(i,value)}
+ else products[i][key]=value.replace(/[০-৯]/g,d=>"০১২৩৪৫৬৭৮৯".indexOf(d)).replace(/[^0-9.]/g,"");
+ renderMemo();
+}
+function renderMemo(){
+ $("memoRows").innerHTML=products.map((p,i)=>`<tr>
+ <td>${i+1}</td>
+ <td contenteditable="true" spellcheck="false" onblur="editCell(${i},'name',this.textContent)">${safe(pName(p))}</td>
+ <td contenteditable="true" spellcheck="false" onblur="editCell(${i},'qty',this.textContent)">${safe(p.qty)}</td>
+ <td contenteditable="true" spellcheck="false" onblur="editCell(${i},'rate',this.textContent)">${safe(p.rate)}</td>
+ <td>${p.qty===""||p.rate===""?"":fmt(amount(p))}</td></tr>`).join("");
+ const total=products.reduce((a,p)=>a+amount(p),0),disc=Number(val("discount"))||0;
+ $("vTotal").textContent=fmt(total);$("vDiscount").textContent=fmt(disc);$("vPayable").textContent=fmt(total-disc);
+}
+function render(){
+ const pairs={vCompany:"company",vCompanyAddress:"companyAddress",vSrName:"srName",vSrPhone:"srPhone",vOutlet:"outlet",vAddress:"address",vOrderDate:"orderDate",vDeliveryDate:"deliveryDate",vDsr:"dsr"};
+ for(const [target,source] of Object.entries(pairs))$(target).textContent=val(source);
+ $("vFooter").textContent=T("footer");
+ renderMemo();
+ for(const k of ["left","right","logo","qr"]){const a={left:"leftImg",right:"rightImg",logo:"logoImg",qr:"qrImg"}[k];$(a).src=images[k]||"";const t=$(k+"Thumb");if(t)t.src=images[k]||""}
+}
+function syncText(inputId,viewId){$(inputId).value=$(viewId).textContent;renderMemo()}
+function chooseImage(e,key){const f=e.target.files?.[0];if(!f)return;const r=new FileReader();r.onload=()=>{images[key]=r.result;render()};r.readAsDataURL(f)}
+function saveMemo(){
+ const fields={};document.querySelectorAll(".panel input").forEach(x=>{if(x.id)fields[x.id]=x.value});
+ try{localStorage.setItem("drinko80memo",JSON.stringify({fields,products,images}));alert(T("saved"))}catch(e){alert(T("tooBig"))}
+}
+function loadMemo(){
+ const raw=localStorage.getItem("drinko80memo");if(!raw){alert(T("noSaved"));return}
+ try{const d=JSON.parse(raw);Object.entries(d.fields||{}).forEach(([k,v])=>{if($(k))$(k).value=v});products=d.products||products;images=d.images||images;renderEditor();render();alert(T("loaded"))}catch(e){alert(T("loadFail"))}
+}
+function resetMemo(){if(confirm(T("resetAsk"))){products=defaultProducts();images={left:"",right:"",logo:"",qr:""};renderEditor();render()}}
+const TEXT={"btPrint":["📶 Bluetooth প্রিন্ট","📶 Bluetooth Print"],"sysPrint":["🖨️ প্রিন্ট / PDF","🖨️ Print / PDF"],"save":["💾 সেভ","💾 Save"],"load":["সেভ করা মেমো","Load Saved"],"reset":["রিসেট","Reset"],"settings":["⚙️ সেটিংস","⚙️ Settings"],"language":["ভাষা","Language"],"paper":["কাগজের মাপ","Paper size"],"ble":["BLE প্রিন্টার","BLE Printer"],"rawbt":["RawBT দিয়ে প্রিন্ট","Print with RawBT"],"share":["📤 ছবি শেয়ার","📤 Share Image"],"change":["প্রিন্টার বদলান","Change Printer"],"printHelp":["প্রথমে ফোনের Bluetooth সেটিংসে প্রিন্টার Pair করুন। সরাসরি না হলে RawBT অ্যাপ ইনস্টল করে \"RawBT দিয়ে প্রিন্ট\" চাপুন।","First pair the printer in your phone Bluetooth settings. If direct printing fails, install the RawBT app and tap \"Print with RawBT\"."],"hHeader":["হেডার ও ছবি","Header and pictures"],"leftPic":["বাম পণ্যের ছবি","Left product picture"],"rightPic":["ডান পণ্যের ছবি","Right product picture"],"logo":["লোগো (ঐচ্ছিক)","Logo (optional)"],"qr":["QR কোড ছবি","QR code picture"],"company":["কোম্পানির নাম","Company name"],"companyAddr":["কোম্পানির ঠিকানা","Company address"],"srName":["SR-এর নাম","SR name"],"srCall":["SR-এর ফোন","SR phone"],"hShop":["দোকান ও তারিখ","Shop and dates"],"shopName":["দোকানের নাম","Shop name"],"address":["ঠিকানা","Address"],"orderDate":["অর্ডার তারিখ","Order date"],"delDate":["ডেলিভারি তারিখ","Delivery date"],"discountTk":["ডিসকাউন্ট (টাকা)","Discount (TK)"],"dsr":["DSR নাম ও ফোন","DSR name and phone"],"phShop":["দোকানের নাম লিখুন","Enter shop name"],"phAddr":["ঠিকানা লিখুন","Enter address"],"phDate":["তারিখ লিখুন","Enter date"],"hProducts":["পণ্য তালিকা ব্যবস্থাপনা","Manage products"],"addProduct":["＋ পণ্য যোগ করুন","＋ Add product"],"del":["মুছুন","Delete"],"editNote":["মেমোর টেবিলের পণ্যের নাম, পরিমাণ ও দর ঘরেও সরাসরি লিখতে পারবেন। কোনো পণ্যের নাম পুরো মুছে দিলে সারিটি বাদ যাবে।","You can also type directly in the memo table. Clearing a product name removes its row."],"invoice":["ইনভয়েস","Invoice"],"mName":["নাম:","Name:"],"mAddr":["ঠিকানা:","Address:"],"mOrder":["অর্ডার তারিখ:","Order date:"],"mDel":["ডেলিভারি তারিখ:","Delivery date:"],"thNo":["নং","No"],"thName":["পণ্যের নাম","Product"],"thQty":["পরিমাণ","Qty"],"thRate":["দর","Rate"],"thAmt":["দাম","Price"],"total":["মোট বিল","Total Bill"],"discount":["ডিসকাউন্ট","Discount"],"payable":["মোট পে বিল","Net Payable"],"signSr":["বিক্রয় প্রতিনিধি স্বাক্ষর","Sales rep signature"],"signBuyer":["ক্রেতার স্বাক্ষর","Buyer signature"],"footer":["আপনার অর্ডারকৃত পণ্য বুঝে পাওয়ার পর, পণ্যের মূল্য পরিশোধ করুন","Please pay for the goods after receiving your ordered products"],"saved":["মেমো সংরক্ষণ হয়েছে।","Memo saved."],"tooBig":["ছবির ফাইল বড়। ছোট ছবি দিয়ে আবার চেষ্টা করুন।","Picture files are too large. Use smaller ones."],"noSaved":["সংরক্ষিত মেমো নেই।","No saved memo."],"loaded":["মেমো Load হয়েছে।","Memo loaded."],"loadFail":["মেমো Load করা যায়নি।","Could not load the memo."],"resetAsk":["ডিফল্ট পণ্য তালিকা ফিরিয়ে আনবেন?","Restore the default product list?"],"connecting":["প্রিন্টারে সংযোগ হচ্ছে...","Connecting to printer..."],"printing":["প্রিন্ট হচ্ছে","Printing"],"sent":["প্রিন্টারে পাঠানো হয়েছে।","Sent to printer."],"noPrinter":["প্রিন্টার বাছাই হয়নি। প্রিন্টার চালু করে ফোনে Pair করুন, অথবা সেটিংস থেকে \"BLE প্রিন্টার\" বা \"RawBT দিয়ে প্রিন্ট\" চাপুন।","No printer selected. Turn it on and pair it, or use \"BLE Printer\" or \"Print with RawBT\" in Settings."],"fail":["সংযোগ হয়নি। সেটিংস থেকে \"RawBT দিয়ে প্রিন্ট\" চেষ্টা করুন।","Could not connect. Try \"Print with RawBT\" in Settings."],"noBle":["এই ব্রাউজারে সরাসরি Bluetooth নেই। Chrome-এ https লিংকে খুলুন বা RawBT ব্যবহার করুন।","This browser has no direct Bluetooth. Open an https link in Chrome, or use RawBT."],"rawHint":["RawBT না খুললে Play Store থেকে ইনস্টল করুন।","If RawBT does not open, install it from the Play Store."],"ready":["মেমোর ছবি তৈরি হয়েছে, আবার চাপুন।","Memo image ready, tap again."]};
+let lang="bn",paper="576";
+try{lang=localStorage.getItem("memoLang")||"bn";paper=localStorage.getItem("memoPaper")||"576"}catch(e){}
+const T=k=>TEXT[k][lang==="en"?1:0];
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));
+ document.querySelectorAll("[data-p]").forEach(e=>e.placeholder=T(e.dataset.p));
+ $("lang").value=lang;$("paper").value=paper;
+ swapDefaults();
+}
+/* আগে থেকে লেখা SR-এর তথ্যও ভাষার সাথে বদলায়, নিজে বদলে থাকলে সেটাই থাকে */
+const DEFAULTS={srName:["SR-এর নাম: Md. Raju","SR Name: Md. Raju"],srPhone:["SR ফোন: ☎ 01703-793414","SR: Call ☎ 01703-793414"]};
+function swapDefaults(){for(const [id,v] of Object.entries(DEFAULTS))if(v.includes($(id).value))$(id).value=v[lang==="en"?1:0]}
+function setLang(v){lang=v;try{localStorage.setItem("memoLang",v)}catch(e){}applyLang();renderEditor();render()}
+function setPaper(v){paper=v;try{localStorage.setItem("memoPaper",v)}catch(e){}}
+function toggleSettings(){const p=$("settingsPanel");p.hidden=!p.hidden;if(!p.hidden)p.scrollIntoView({behavior:"smooth"})}
+
+/* ---------- থার্মাল প্রিন্ট: পুরো মেমো ছবি হিসেবে ---------- */
+const status=m=>$("btStatus").textContent=m;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+async function memoCanvas(W){
+ document.activeElement?.blur();
+ await document.fonts.ready;
+ const src=document.querySelector(".receipt"), node=src.cloneNode(true);
+ node.style.cssText="width:302px;max-width:none;margin:0;box-shadow:none;position:absolute;left:-9999px;top:0";
+ node.querySelectorAll("img").forEach(i=>{if(!i.getAttribute("src"))i.style.visibility="hidden"});
+ node.querySelectorAll("[contenteditable]").forEach(e=>e.removeAttribute("contenteditable"));
+ node.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+ document.body.appendChild(node);
+ await Promise.all([...node.querySelectorAll("img[src^=data]")].map(i=>i.decode().catch(()=>{})));
+ const H=Math.ceil(node.getBoundingClientRect().height)+4, box=node.getBoundingClientRect();
+ const photos=[...node.querySelectorAll(".hero,.logo")].filter(i=>i.getAttribute("src")).map(i=>{const r=i.getBoundingClientRect();return [r.left-box.left,r.top-box.top,r.width,r.height]});
+ node.style.position="static";
+ node.querySelectorAll("img").forEach(i=>{if(!i.getAttribute("src"))i.removeAttribute("src")});
+ const xml=new XMLSerializer().serializeToString(node);
+ node.remove();
+ const css=document.querySelector("style").textContent;
+ const k=W/302;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${Math.ceil(H*k)}" viewBox="0 0 302 ${H}"><foreignObject width="302" height="${H}"><div xmlns="http://www.w3.org/1999/xhtml"><style>${css.replace(/&/g,"&amp;").replace(/</g,"&lt;")}</style>${xml}</div></foreignObject></svg>`;
+ const img=await loadImg("data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg));
+ await wait(150); /* ভেতরের ছবি আঁকা শেষ হওয়ার সময় */
+ const c=document.createElement("canvas");c.width=W;c.height=Math.ceil(H*k);
+ const g=c.getContext("2d",{willReadFrequently:true});
+ g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0);
+ const d=g.getImageData(0,0,c.width,c.height), a=d.data, w=c.width, lum=new Float32Array(w*c.height);
+ for(let i=0;i<lum.length;i++) lum[i]=a[i*4]*.299+a[i*4+1]*.587+a[i*4+2]*.114;
+ const inPhoto=(x,y)=>photos.some(([px,py,pw,ph])=>x>=px*k&&x<(px+pw)*k&&y>=py*k&&y<(py+ph)*k);
+ for(let i=0;i<lum.length;i++){
+  const x=i%w, y=(i-x)/w, soft=inPhoto(x,y), v=lum[i]<(soft?128:175)?0:255;
+  if(soft){const e=(lum[i]-v)/16; if(x+1<w)lum[i+1]+=e*7; if(i+w<lum.length){if(x)lum[i+w-1]+=e*3;lum[i+w]+=e*5;if(x+1<w)lum[i+w+1]+=e}}
+  a[i*4]=a[i*4+1]=a[i*4+2]=v;
+ }
+ g.putImageData(d,0,0);return c;
+}
+function escpos(c){
+ const w=c.width,h=c.height,a=c.getContext("2d").getImageData(0,0,w,h).data,bw=Math.ceil(w/8),out=[27,64];
+ for(let top=0;top<h;top+=128){const rows=Math.min(128,h-top);out.push(29,118,48,0,bw&255,bw>>8,rows&255,rows>>8);
+  for(let y=top;y<top+rows;y++)for(let x=0;x<bw;x++){let b=0;for(let n=0;n<8;n++){const px=x*8+n;if(px<w&&a[(y*w+px)*4]<128)b|=128>>n}out.push(b)}}
+ out.push(10,10,10,10);return new Uint8Array(out);
+}
+const BT_SERVICES=["000018f0-0000-1000-8000-00805f9b34fb","0000ff00-0000-1000-8000-00805f9b34fb","0000ffe0-0000-1000-8000-00805f9b34fb","49535343-fe7d-4ae5-8fa9-9fafd205e455","e7810a71-73ae-499d-8c15-faa9aef0c3f2"];
+let serialPort=null,bleDevice=null,busy=false;
+async function printBluetooth(){
+ if(!navigator.serial)return printBLE();
+ if(busy)return;busy=true;let opened=false;
+ try{
+  if(!serialPort){const saved=await navigator.serial.getPorts();serialPort=saved.length===1?saved[0]:await navigator.serial.requestPort()}
+  status(T("connecting"));
+  const data=escpos(await memoCanvas(+paper));
+  await serialPort.open({baudRate:9600});opened=true;
+  const writer=serialPort.writable.getWriter();
+  try{for(let i=0;i<data.length;i+=512){await writer.write(data.slice(i,i+512));await wait(15);status(`${T("printing")} ${Math.min(100,Math.round((i+512)/data.length*100))}%`)}await writer.close()}
+  finally{writer.releaseLock()}
+  await wait(Math.max(3000,data.length/15)); /* আগে সংযোগ বন্ধ করলে মেমো কেটে যায় */
+  status(T("sent"));
+ }catch(e){serialPort=null;status(T(e.name==="NotFoundError"?"noPrinter":"fail"))}
+ finally{if(opened){try{await serialPort?.close()}catch(e){}}busy=false}
+}
+async function printBLE(){
+ if(!navigator.bluetooth)return status(T("noBle"));
+ if(busy)return;busy=true;
+ try{
+  if(!bleDevice)bleDevice=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:BT_SERVICES});
+  status(T("connecting"));
+  const server=bleDevice.gatt.connected?bleDevice.gatt:await bleDevice.gatt.connect();
+  let ch=null;
+  for(const sv of await server.getPrimaryServices()){ch=(await sv.getCharacteristics()).find(x=>x.properties.write||x.properties.writeWithoutResponse);if(ch)break}
+  if(!ch)throw new Error("no writable characteristic");
+  const data=escpos(await memoCanvas(+paper));let size=100;
+  for(let i=0;i<data.length;){
+   const part=data.slice(i,i+size);
+   try{if(ch.properties.write)await ch.writeValueWithResponse(part);else{await ch.writeValueWithoutResponse(part);await wait(25)}}
+   catch(e){if(size===20)throw e;size=20;continue}
+   i+=part.length;status(`${T("printing")} ${Math.round(i/data.length*100)}%`);
+  }
+  status(T("sent"));
+ }catch(e){bleDevice=null;status(T(e.name==="NotFoundError"?"noPrinter":"fail"))}
+ finally{busy=false}
+}
+async function printRawBT(){const c=await memoCanvas(+paper);status(T("rawHint"));location.href="rawbt:"+c.toDataURL("image/png")}
+let shareFileReady=null;
+async function shareImage(){
+ const c=await memoCanvas(+paper), blob=await new Promise(r=>c.toBlob(r,"image/png")), file=new File([blob],"memo.png",{type:"image/png"});
+ if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="memo.png";a.click();
+}
+async function changePrinter(){try{for(const p of (await navigator.serial?.getPorts())||[])await p.forget?.()}catch(e){}serialPort=null;bleDevice=null;status("")}
+applyLang();renderEditor();render();
+</script>
+</body>
+</html>
